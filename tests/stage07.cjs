@@ -18,7 +18,7 @@ let server,
   checks = 0;
 const cookies = {};
 const accounts = {};
-const evidence = path.join(root, "docs/evidencias/etapa-07");
+const evidence = process.env.TASKLY_EVIDENCE_DIR || path.join(root, "docs/evidencias/etapa-07");
 
 async function start() {
   server = spawn(process.execPath, ["dist/server.js"], {

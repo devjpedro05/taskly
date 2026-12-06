@@ -124,3 +124,42 @@ O carregamento da consulta foi capturado com limitação de rede via CDP. Para o
 - base do JSON Server restaurada para as três atividades iniciais após os testes.
 
 As rotas verificadas foram `/`, `/atividades`, `/atividades/nova`, `/atividades/1/editar` e `/disciplinas`. Lint e testes automatizados permanentes continuam sem configuração. A explicação do fluxo, a matriz dos oito requisitos e as instruções para reproduzir os testes estão em [`docs/etapa-05.md`](etapa-05.md).
+
+## Etapa 08 — Aplicação com Framework Front-end
+
+A interface React da Etapa 07 foi consolidada, preservando as oito páginas e o modelo SQLite. O detalhamento dos nove requisitos, componentes, estados, correções e reprodução está em [etapa-08.md](etapa-08.md).
+
+### Capturas reais
+
+As imagens em [evidencias/etapa-08/](evidencias/etapa-08/) foram obtidas no Chrome com a aplicação React, a API Express e um SQLite temporário exclusivo dos testes.
+
+| Arquivo | O que comprova |
+| --- | --- |
+| [01-consultar-atividades.png](evidencias/etapa-08/01-consultar-atividades.png) | Consulta das atividades persistidas do usuário e controles de pesquisa/filtros. |
+| [02-visualizar-atividade.png](evidencias/etapa-08/02-visualizar-atividade.png) | Detalhes de uma atividade existente e seção de subtarefas. |
+| [03-criar-atividade.png](evidencias/etapa-08/03-criar-atividade.png) | Formulário preenchido para o cadastro real. |
+| [04-criacao-sucesso.png](evidencias/etapa-08/04-criacao-sucesso.png) | Confirmação após POST 201 e acesso aos detalhes do registro criado. |
+| [05-editar-atividade.png](evidencias/etapa-08/05-editar-atividade.png) | Novo título e status Concluída preparados na edição. |
+| [06-edicao-atualizada.png](evidencias/etapa-08/06-edicao-atualizada.png) | Detalhes com título e status persistidos após PATCH 200. |
+| [07-excluir-atividade.png](evidencias/etapa-08/07-excluir-atividade.png) | Exclusão em andamento, mensagem de processamento e botão desabilitado. |
+| [08-listagem-apos-exclusao.png](evidencias/etapa-08/08-listagem-apos-exclusao.png) | Lista atualizada sem o registro excluído após DELETE 204. |
+| [09-carregamento.png](evidencias/etapa-08/09-carregamento.png) | Estado de carregamento durante uma consulta pendente. |
+| [10-erro-comunicacao.png](evidencias/etapa-08/10-erro-comunicacao.png) | Backend desligado, mensagem de erro e opção de tentar novamente. |
+| [11-formulario-invalido.png](evidencias/etapa-08/11-formulario-invalido.png) | Quatro campos obrigatórios com erros associados e indicação de validade. |
+| [12-responsividade-mobile.png](evidencias/etapa-08/12-responsividade-mobile.png) | Formulário de edição em smartphone de 390×844, sem overflow horizontal. |
+
+As capturas 01 e 08 apresentam as mesmas duas atividades de referência: o registro criado durante a jornada já foi excluído na segunda. A ausência também foi confirmada no SQLite e por GET individual 404. As capturas são de página inteira; sua altura pode superar o viewport.
+
+O controle temporário de requisições no teste permite capturar loading e exclusão antes da resposta. As requisições são liberadas para a API real após a captura. Não há delays permanentes, interface artificial ou edição de imagens.
+
+### Validações
+
+- Jornada pela interface: GET lista 200, GET individual 200, POST 201, PATCH 200, DELETE 204 e consulta posterior 404.
+- Teste da Etapa 08: 33 respostas verificadas explicitamente, CRUD relacionado, filtros, Dashboard, falhas, troca de ID, autenticação, isolamento e persistência.
+- Regressão da Etapa 07: 82 verificações HTTP, coleção Postman por HTTP e fluxos no Chrome. Capturas da regressão direcionadas a uma pasta temporária para preservar o histórico.
+- Desktop 1440×900, tablet 768×1024 e smartphone 390×844: 27 combinações de rotas/dimensões sem overflow horizontal.
+- Zero erros JavaScript ou de console inesperados no Chrome do roteiro; respostas negativas e rede interrompida foram provocadas para testar erros.
+- Instalação, typecheck e build aprovados no frontend e backend; npm audit final sem vulnerabilidades.
+- Banco local e esquema SQL preservados, com comparação SHA-256. Nenhum dado real foi utilizado na jornada.
+
+Os testes gráficos dependem de Chrome e Playwright no ambiente de validação. Não houve demonstração gráfica do Postman nesta etapa. A arquitetura permaneceu a mesma.

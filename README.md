@@ -4,11 +4,11 @@ Sistema Web para organização e gerenciamento de atividades acadêmicas.
 
 ## Sobre o projeto
 
-Projeto incremental da disciplina Tecnologia de Construção de Software I. A Etapa 07 transforma a API Express em uma aplicação com SQLite, autenticação e registros separados por estudante.
+Projeto incremental da disciplina Tecnologia de Construção de Software I. A Etapa 08 consolida a interface React que consome a API Express com SQLite, autenticação e registros separados por estudante. A jornada Consultar → Visualizar → Criar → Editar → Excluir foi validada pela interface e pelo banco temporário de teste.
 
 ## Etapa atual
 
-**Etapa 07 — Persistência e CRUD com Banco de Dados.**
+**Etapa 08 — Aplicação com Framework Front-end.** Implementação, documentação e validações concluídas.
 
 ## Funcionalidades e telas
 
@@ -20,7 +20,13 @@ Projeto incremental da disciplina Tecnologia de Construção de Software I. A Et
 - Detalhes de atividades com criação, conclusão e exclusão de subtarefas.
 - Proteção das rotas e isolamento de dados por usuário.
 
-As quatro novas telas são Login, Cadastro, Categorias e Detalhes da atividade. A justificativa funcional e acadêmica de cada uma está em [docs/etapa-07.md](docs/etapa-07.md#justificativa-das-novas-telas-e-alterações-na-interface).
+As oito telas existentes foram preservadas: Login, Cadastro, Dashboard, Atividades, Criar/Editar atividade, Detalhes, Disciplinas e Categorias. A Etapa 08 corrige o reaproveitamento de estado entre registros, diferencia falha de consulta de lista vazia e melhora o bloqueio e o feedback durante operações. Não há novas telas ou redesign.
+
+## Interface React
+
+AppLayout concentra navegação e sessão. ActivityCard é reutilizado no Dashboard, listagem e detalhes; ReferenceManager compartilha o CRUD de disciplinas e categorias. Props e callbacks comunicam dados e ações, incluindo login e logout. `useState` e `useEffect` mantêm dados, formulários, pesquisa, filtros, carregamento e erros. Os serviços usam Fetch com `credentials: "include"`.
+
+Após criar ou editar, o formulário confirma a resposta da API e oferece os detalhes. A exclusão retorna à lista, que consulta os registros atuais. Disciplinas, categorias e subtarefas atualizam seus estados por novas consultas. O Dashboard recalcula os indicadores ao ser acessado. Não é preciso recarregar manualmente a página.
 
 ## Tecnologias e banco de dados
 
@@ -39,7 +45,7 @@ Terminal 1, a partir da raiz do repositório:
 ```powershell
 cd backend
 npm install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 ```
 
@@ -86,10 +92,13 @@ frontend/src/
 └── types/
 docs/
 ├── etapa-07.md
+├── etapa-08.md
 ├── arquitetura.md
 ├── postman/
-└── evidencias/etapa-07/
-tests/stage07.cjs
+└── evidencias/              # capturas históricas e da Etapa 08
+tests/
+├── stage07.cjs
+└── stage08.cjs
 ```
 
 ## API e testes
@@ -108,6 +117,8 @@ Importe a [coleção Postman da Etapa 07](docs/postman/Taskly-Etapa-07.postman_c
 
 O script [tests/stage07.cjs](tests/stage07.cjs) verifica HTTP, SQLite e interface com um banco temporário. A parte de navegador requer Playwright disponibilizado no NODE_PATH do ambiente de teste e Chrome; não é necessário para executar o Taskly. Compile o backend, inicie o frontend e deixe a porta 3001 livre antes de executar `node tests/stage07.cjs`.
 
+O teste [tests/stage08.cjs](tests/stage08.cjs) executa a jornada CRUD pela interface, confere SQLite, estados de erro/loading, troca de atividades, autenticação, isolamento, persistência e 27 combinações de rota e viewport. Nas mesmas condições, execute `node tests/stage08.cjs` na raiz. Para repetir a regressão da Etapa 07 sem substituir suas imagens, configure `TASKLY_EVIDENCE_DIR` com uma pasta temporária. Os comandos e resultados estão no [guia da Etapa 08](docs/etapa-08.md#13-testes-e-evidências).
+
 ## Documentação e histórico
 
 - [Proposta](docs/proposta.md)
@@ -118,6 +129,8 @@ O script [tests/stage07.cjs](tests/stage07.cjs) verifica HTTP, SQLite e interfac
 - [Etapa 05 — Comunicação assíncrona](docs/etapa-05.md)
 - [Etapa 06 — API REST em memória](docs/etapa-06.md)
 - [Etapa 07 — SQLite, autenticação e CRUD](docs/etapa-07.md)
+- [Etapa 08 — Interface React e jornada CRUD](docs/etapa-08.md)
+- [12 capturas reais da Etapa 08](docs/evidencias/etapa-08/)
 - [Evidências e validações](docs/evidencias.md)
 
 O JSON Server, o array demonstrativo e as coleções anteriores permanecem como histórico; a aplicação atual não usa esses dados como fonte.
@@ -131,6 +144,7 @@ O JSON Server, o array demonstrativo e as coleções anteriores permanecem como 
 - Etapa 05: comunicação HTTP com serviço simulado.
 - Etapa 06: API Express e CRUD em memória.
 - Etapa 07: SQLite, relacionamentos, autenticação e CRUD persistente.
+- Etapa 08: consolidação da interface React, correções de estado e evidências da jornada CRUD.
 
 ## Limitações
 

@@ -8,6 +8,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: User) => void }) {
     [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const data = new FormData(event.currentTarget);
     setError("");
     setBusy(true);

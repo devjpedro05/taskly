@@ -7,6 +7,7 @@ export function RegisterPage() {
     [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const data = new FormData(event.currentTarget);
     setError("");
     if (data.get("password") !== data.get("confirm")) {

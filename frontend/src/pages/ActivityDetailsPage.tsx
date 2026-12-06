@@ -30,7 +30,9 @@ export function ActivityDetailsPage() {
   }, [id]);
   async function add(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setError("");
+    setSuccess("");
     setBusy(true);
     try {
       await createSubtask(id, title);
@@ -44,6 +46,7 @@ export function ActivityDetailsPage() {
     }
   }
   async function change(sub: Subtask, remove = false) {
+    if (busy) return;
     setError("");
     setSuccess("");
     setBusy(true);
@@ -59,7 +62,9 @@ export function ActivityDetailsPage() {
     }
   }
   async function remove() {
+    if (busy) return;
     setError("");
+    setSuccess("");
     setBusy(true);
     try {
       await deleteActivity(id);
@@ -85,6 +90,7 @@ export function ActivityDetailsPage() {
           {error}
         </p>
       )}
+      {busy && <p role="status">Processando operação...</p>}
       {loading ? (
         <p role="status">Carregando...</p>
       ) : (
@@ -115,6 +121,7 @@ export function ActivityDetailsPage() {
                     id="subtask-title"
                     required
                     maxLength={200}
+                    disabled={busy}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                   />

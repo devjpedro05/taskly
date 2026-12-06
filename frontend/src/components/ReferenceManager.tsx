@@ -23,20 +23,23 @@ export function ReferenceManager({
     [name, setName] = useState(""),
     [professor, setProfessor] = useState("");
   const [error, setError] = useState(""),
+    [loadError, setLoadError] = useState(""),
     [success, setSuccess] = useState(""),
     [busy, setBusy] = useState(false);
   async function load() {
     setLoading(true);
+    setLoadError("");
     try {
       setItems(await (isSubject ? getSubjects() : getCategories()));
     } catch (error) {
-      setError((error as Error).message);
+      setLoadError((error as Error).message);
+      throw error;
     } finally {
       setLoading(false);
     }
   }
   useEffect(() => {
-    load();
+    load().catch(() => {});
   }, [kind]);
   function reset() {
     setId(null);
@@ -45,6 +48,7 @@ export function ReferenceManager({
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setError("");
     setSuccess("");
     setBusy(true);
@@ -61,6 +65,7 @@ export function ReferenceManager({
     }
   }
   async function remove(value: number) {
+    if (busy) return;
     setError("");
     setSuccess("");
     setBusy(true);
@@ -95,6 +100,7 @@ export function ReferenceManager({
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
+              disabled={busy}
               maxLength={200}
             />
           </div>
@@ -106,6 +112,7 @@ export function ReferenceManager({
                 value={professor}
                 onChange={(e) => setProfessor(e.target.value)}
                 maxLength={200}
+                disabled={busy}
               />
             </div>
           )}
@@ -113,7 +120,12 @@ export function ReferenceManager({
             {busy ? "Salvando..." : "Salvar"}
           </button>
           {id && (
-            <button type="button" className="secondary-button" onClick={reset}>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={reset}
+              disabled={busy}
+            >
               Cancelar edição
             </button>
           )}
@@ -129,8 +141,27 @@ export function ReferenceManager({
           {success}
         </p>
       )}
+      {busy && <p role="status">Processando operação...</p>}
       {loading ? (
         <p role="status">Carregando...</p>
+      ) : loadError ? (
+        <div className="communication-state">
+          <p className="form-error" role="alert">
+            {loadError}
+          </p>
+          <button
+            className="secondary-button"
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setError("");
+              setSuccess("");
+              load().catch(() => {});
+            }}
+          >
+            Tentar novamente
+          </button>
+        </div>
       ) : (
         <section className="subject-list" aria-label={title}>
           {items.length === 0 && (
@@ -153,6 +184,7 @@ export function ReferenceManager({
               <div className="activity-actions">
                 <button
                   className="secondary-button"
+                  disabled={busy}
                   onClick={() => {
                     setId(item.id);
                     setName(item.name);

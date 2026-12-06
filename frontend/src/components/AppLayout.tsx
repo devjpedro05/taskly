@@ -12,6 +12,7 @@ export function AppLayout({
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function leave() {
+    if (busy) return;
     setError("");
     setBusy(true);
     try {
@@ -62,7 +63,7 @@ export function AppLayout({
               disabled={busy}
               onClick={leave}
             >
-              Sair
+              {busy ? "Saindo..." : "Sair"}
             </button>
           </div>
         </div>
@@ -75,7 +76,7 @@ export function AppLayout({
       <Outlet />
       <footer className="site-footer">
         <p>Taskly · Projeto acadêmico incremental</p>
-        <p>Etapa 07 · Persistência e CRUD com Banco de Dados</p>
+        <p>Etapa 08 · Aplicação com Framework Front-end</p>
       </footer>
     </div>
   );

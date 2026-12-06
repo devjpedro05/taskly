@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { me } from "./services/authService";
 import type { User } from "./types/domain";
 import { AppLayout } from "./components/AppLayout";
@@ -12,6 +12,7 @@ import { SubjectsPage } from "./pages/SubjectsPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { ActivityDetailsPage } from "./pages/ActivityDetailsPage";
 export function App() {
+  const location = useLocation();
   const [user, setUser] = useState<User | null>(null),
     [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -51,15 +52,15 @@ export function App() {
         <Route path="atividades" element={<ActivitiesPage />} />
         <Route
           path="atividades/nova"
-          element={<ActivityFormPage key="new" />}
+          element={<ActivityFormPage key={location.pathname} />}
         />
         <Route
           path="atividades/:activityId/editar"
-          element={<ActivityFormPage key="edit" />}
+          element={<ActivityFormPage key={location.pathname} />}
         />
         <Route
           path="atividades/:activityId"
-          element={<ActivityDetailsPage />}
+          element={<ActivityDetailsPage key={location.pathname} />}
         />
         <Route path="disciplinas" element={<SubjectsPage />} />
         <Route path="categorias" element={<CategoriesPage />} />

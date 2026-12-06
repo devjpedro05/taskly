@@ -106,7 +106,7 @@ export function ActivityFormPage() {
             </p>
           )}
           <form className="activity-form" onSubmit={submit} noValidate>
-            <fieldset>
+            <fieldset disabled={busy}>
               <legend>Identificação</legend>
               <div className="form-grid">
                 <div className="field field-wide">
@@ -173,7 +173,7 @@ export function ActivityFormPage() {
                 </div>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset disabled={busy}>
               <legend>Planejamento</legend>
               <div className="form-grid form-grid-three">
                 <div className="field">
